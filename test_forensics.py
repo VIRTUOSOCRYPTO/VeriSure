@@ -120,7 +120,7 @@ def main():
     
     # TEST 3: Edited/re-encoded image
     print("\n" + "🔹"*40)
-    print("TEST 3: Heavily Edited Image (re-encoded, low quality)")
+    print("TEST 3: Heavily Edited Image (re-encoded, , low quality)")
     print("🔹"*40)
     
     edited_image = create_heavily_edited_image()
