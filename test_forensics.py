@@ -136,8 +136,6 @@ def main():
     print("  ✓ Image dimension pattern detection")
     print("  ✓ Compression and re-encoding detection")
     print("  ✓ Evidence fusion with strict rules")
-    print("  ✓ AI opinion as secondary signal only")
-    print("  ✓ Confidence based on evidence availability")
     print("\n")
 
 if __name__ == "__main__":
