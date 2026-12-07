@@ -2,35 +2,38 @@
 pipeline {
     agent any
 
-    parameters {
-        string(
-            name: 'NAME',
-            defaultValue: 'Yash',
-            description: 'Who should I tell hello to'
-        )
-
-        booleanParam(
-            name: 'SKIP_TEST',
-            defaultValue: false,
-            description: 'Skip testing'
-        )
-
-        choice(
-            name: 'SELECT',
-            choices: ['test', 'qa', 'staging', 'prod'],
-            description: 'Select environment'
-        )
+    environment {
+        APP = 'frontend'
+        DB_URL = '192.168.28.24'
+        BRANCH = 'main'
+        GIT_URL = 'https://github.com/harshaprakash100/ip_app.git'
+        CRED_ID = 'github_hp'
     }
 
     stages {
-        stage('st1') {
+        stage('Environment Variable') {
             steps {
-                echo "NAME: ${params.NAME}"
-                echo "SKIP_TEST: ${params.SKIP_TEST}"
-                echo "CHOICES: ${params.SELECT}"
+                script {
+                    echo "${env.APP}: ${env.DB_URL}"
+                }
 
-                echo "All done"
+                sh "echo ${APP}"
             }
         }
+
+        stage('checkout') {
+            steps {
+                  git branch: "${env.BRANCH}",
+                    credentialsId: "${env.CRED_ID}",
+                    url: "${env.GIT_URL}"
+            }
+        }
+
+        stage('check checkout') {
+            steps {
+                 sh 'ls -lrt'
+            }
+        }
+
     }
 }
