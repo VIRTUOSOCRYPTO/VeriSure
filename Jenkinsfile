@@ -21,19 +21,38 @@ pipeline {
             }
         }
 
-        stage('checkout') {
+        stage('Checkout') {
             steps {
-                  git branch: "${env.BRANCH}",
+                git branch: "${env.BRANCH}",
                     credentialsId: "${env.CRED_ID}",
                     url: "${env.GIT_URL}"
             }
         }
 
-        stage('check checkout') {
-            steps {
-                 sh 'ls -lrt'
+        stage('Parallel Tasks') {
+            parallel {
+                stage('Check Files') {
+                    steps {
+                        sh 'ls -lrt'
+                        echo 'File check completed'
+                    }
+                }
+
+                stage('Check Directory') {
+                    steps {
+                        sh 'pwd'
+                        echo 'Directory check completed'
+                    }
+                }
+
+                stage('System Information') {
+                    steps {
+                        sh 'hostname'
+                        sh 'date'
+                        echo 'System check completed'
+                    }
+                }
             }
         }
-
     }
 }
