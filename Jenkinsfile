@@ -18,7 +18,6 @@ pipeline {
                         echo 'All tasks completed'
                         sh 'sleep 3'
                         echo 'Task 2 completed'
-                        exit 1
                 }
                     }
                 }
