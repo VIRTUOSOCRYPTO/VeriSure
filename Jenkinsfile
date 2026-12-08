@@ -2,55 +2,40 @@
 pipeline {
     agent any
 
-    environment {
-        APP = 'frontend'
-        DB_URL = '192.168.28.24'
-        BRANCH = 'main'
-        GIT_URL = 'https://github.com/harshaprakash100/ip_app.git'
-        CRED_ID = 'github_hp'
-    }
-
     stages {
-        stage('Environment Variable') {
-            steps {
-                script {
-                    echo "${env.APP}: ${env.DB_URL}"
-                }
-
-                sh "echo ${APP}"
-            }
-        }
-
-        stage('Checkout') {
-            steps {
-                git branch: "${env.BRANCH}",
-                    credentialsId: "${env.CRED_ID}",
-                    url: "${env.GIT_URL}"
-            }
-        }
-
-        stage('Parallel Tasks') {
+        stage('Parallel') {
             parallel {
-                stage('Check Files') {
+                stage('Task 1') {
                     steps {
-                        sh 'ls -lrt'
-                        echo 'File check completed'
+                        sh 'sleep 5'
+                        echo 'Task 1 completed'
                     }
                 }
 
-                stage('Check Directory') {
+                stage('Task 2') {
                     steps {
-                        sh 'pwd'
-                        echo 'Directory check completed'
+                        catchError(buildResult:'SUCCESS' , stageResult:'FAILURE'){
+                        echo 'All tasks completed'
+                        sh 'sleep 3'
+                        echo 'Task 2 completed'
+                        exit 1
+                }
                     }
                 }
 
-                stage('System Information') {
+                stage('Task 3') {
                     steps {
-                        sh 'hostname'
                         sh 'date'
-                        echo 'System check completed'
+                        echo 'Task 3 completed'
                     }
+                }
+            }
+        }
+
+        stage('Final') {
+            steps {
+                catchError(buildResult:'SUCCESS' , stageResult:'FAILURE'){
+                echo 'All tasks completed'
                 }
             }
         }
