@@ -212,41 +212,6 @@ REASON: Only 2 forensic indicators detected - insufficient for classification
 
 ## API Response Format
 
-```json
-{
-  "report_id": "uuid",
-  "timestamp": "ISO-8601",
-  "content_hash": "SHA-256",
-  "origin_verdict": {
-    "classification": "Likely AI-Generated | Likely Original | Hybrid / Manipulated | Unclear / Mixed Signals | Inconclusive",
-    "confidence": "low | medium | high",
-    "indicators": [
-      "[FORENSIC] Camera metadata present: Canon EOS R5",
-      "[FORENSIC] GPS coordinates present",
-      "[AI OPINION] Some visual patterns observed"
-    ]
-  },
-  "evidence": {
-    "signals_detected": [
-      "Camera metadata present: Canon EOS R5",
-      "GPS coordinates present"
-    ],
-    "forensic_notes": [
-      "Forensic analysis detected 2 authentic capture signals",
-      "Forensic analysis: image type",
-      "Evidence quality: high",
-      "AI subjective assessment"
-    ],
-    "limitations": [
-      "Analysis combines technical forensics with AI opinion",
-      "Technical forensics takes priority over AI assessment",
-      "Results are probabilistic, never 100% certain",
-      "Advanced manipulation techniques may evade detection"
-    ]
-  },
-  "analysis_summary": "Forensic analysis detected 2 authentic capture signals with no AI indicators. Forensic analysis of image completed. AI opinion (secondary): Content shows some natural variation."
-}
-```
 
 ## Technical Implementation
 
