@@ -15,7 +15,7 @@ pipeline {
                     branches: [[name: "*/${BRANCH}"]],
                     extensions: [],
                     userRemoteConfigs: [[
-                        credentialsId: 'github_hp',
+                        credentialsId: '',
                         url: 'https://github.com/VIRTUOSOCRYPTO/VeriSure.git'
                     ]]
                 ])
