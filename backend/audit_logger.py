@@ -201,10 +201,10 @@ class AuditLogger:
         ]
         top_actions = await self.db.audit_logs.aggregate(pipeline).to_list(length=10)
         
-        return {
+        '''return {
             "total_logs": total_logs,
             "logs_24h": logs_24h,
-            "logs_7d": logs_7d,
+            "logs_7d": logs_7d,'''
             "failed_actions_24h": failed_24h,
             "top_actions": [{"action": item["_id"], "count": item["count"]} for item in top_actions]
         }
