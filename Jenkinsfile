@@ -16,7 +16,7 @@ pipeline {
                     extensions: [],
                     userRemoteConfigs: [[
                         credentialsId: 'github_hp',
-                        url: 'https://github.com/harshaprakash100/ip_app.git'
+                        url: 'https://github.com/VIRTUOSOCRYPTO/VeriSure.git'
                     ]]
                 ])
             }
