@@ -2,29 +2,43 @@
 pipeline {
     agent any
 
+    environment {
+        APP = 'frontend'
+        CURRENT_ENV = 'prod'
+        BRANCH = 'main'
+    }
+
     stages {
-        stage('Task 1') {
+        stage('CHECKOUT_REPO') {
+            steps {
+                checkout([$class: 'GitSCM',
+                    branches: [[name: "*/${BRANCH}"]],
+                    extensions: [],
+                    userRemoteConfigs: [[
+                        credentialsId: 'github_hp',
+                        url: 'https://github.com/harshaprakash100/ip_app.git'
+                    ]]
+                ])
+            }
+        }
+
+        stage('CHECK_BRANCH') {
             when {
                 allOf {
                     branch 'main'
                     expression {
-                        return env.APP == 'frontend'
+                        env.APP == 'frontend'
                     }
                 }
             }
             steps {
-                echo 'Main branch and frontend application'
+                sh '''
+                    echo "GIT_BRANCH: $GIT_BRANCH"
+                    echo "BRANCH_NAME: $BRANCH_NAME"
+                    echo "CURRENT_ENV: $CURRENT_ENV"
+                    ls -lrt
+                '''
             }
         }
-
-        stage('Task 2') {
-            steps {
-                echo 'Task 2 executed'
-            }
-        }
-    }
-
-    environment {
-        APP = 'frontend'
     }
 }
